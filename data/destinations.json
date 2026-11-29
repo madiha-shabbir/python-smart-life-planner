@@ -1,0 +1,333 @@
+{
+  "disclaimer": "All costs are estimates in PKR and are not guaranteed market prices.",
+  "destinations": [
+    {
+      "name": "Murree",
+      "region": "Punjab",
+      "category": "Mountains",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 2500,
+        "Standard": 4500,
+        "Premium": 9000
+      },
+      "room_cost_per_night": {
+        "Budget": 5000,
+        "Standard": 12000,
+        "Premium": 28000
+      },
+      "food_per_person_day": {
+        "Budget": 1800,
+        "Standard": 3000,
+        "Premium": 5500
+      },
+      "activities_per_person": {
+        "Budget": 1500,
+        "Standard": 3000,
+        "Premium": 6000
+      },
+      "misc_per_trip": 2000,
+      "transport_types": [
+        "Bus",
+        "Car"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Nathiagali",
+      "region": "Khyber Pakhtunkhwa",
+      "category": "Mountains",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 3000,
+        "Standard": 5500,
+        "Premium": 11000
+      },
+      "room_cost_per_night": {
+        "Budget": 6000,
+        "Standard": 14000,
+        "Premium": 30000
+      },
+      "food_per_person_day": {
+        "Budget": 2000,
+        "Standard": 3200,
+        "Premium": 6000
+      },
+      "activities_per_person": {
+        "Budget": 1500,
+        "Standard": 3000,
+        "Premium": 6000
+      },
+      "misc_per_trip": 2500,
+      "transport_types": [
+        "Bus",
+        "Car"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Swat",
+      "region": "Khyber Pakhtunkhwa",
+      "category": "Lakes & Nature",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 4000,
+        "Standard": 7000,
+        "Premium": 14000
+      },
+      "room_cost_per_night": {
+        "Budget": 6000,
+        "Standard": 15000,
+        "Premium": 35000
+      },
+      "food_per_person_day": {
+        "Budget": 2000,
+        "Standard": 3500,
+        "Premium": 6500
+      },
+      "activities_per_person": {
+        "Budget": 2000,
+        "Standard": 4000,
+        "Premium": 8000
+      },
+      "misc_per_trip": 3000,
+      "transport_types": [
+        "Bus",
+        "Car"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Kalam",
+      "region": "Khyber Pakhtunkhwa",
+      "category": "Lakes & Nature",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 5000,
+        "Standard": 8500,
+        "Premium": 16000
+      },
+      "room_cost_per_night": {
+        "Budget": 6500,
+        "Standard": 16000,
+        "Premium": 38000
+      },
+      "food_per_person_day": {
+        "Budget": 2200,
+        "Standard": 3800,
+        "Premium": 7000
+      },
+      "activities_per_person": {
+        "Budget": 2500,
+        "Standard": 5000,
+        "Premium": 9000
+      },
+      "misc_per_trip": 3500,
+      "transport_types": [
+        "Bus",
+        "Car"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Hunza",
+      "region": "Gilgit-Baltistan",
+      "category": "Mountains",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 9000,
+        "Standard": 15000,
+        "Premium": 30000
+      },
+      "room_cost_per_night": {
+        "Budget": 7000,
+        "Standard": 18000,
+        "Premium": 45000
+      },
+      "food_per_person_day": {
+        "Budget": 2500,
+        "Standard": 4200,
+        "Premium": 8000
+      },
+      "activities_per_person": {
+        "Budget": 3000,
+        "Standard": 6000,
+        "Premium": 12000
+      },
+      "misc_per_trip": 5000,
+      "transport_types": [
+        "Bus",
+        "Car",
+        "Flight"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Skardu",
+      "region": "Gilgit-Baltistan",
+      "category": "Mountains",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 10000,
+        "Standard": 17000,
+        "Premium": 34000
+      },
+      "room_cost_per_night": {
+        "Budget": 7500,
+        "Standard": 19000,
+        "Premium": 48000
+      },
+      "food_per_person_day": {
+        "Budget": 2600,
+        "Standard": 4400,
+        "Premium": 8500
+      },
+      "activities_per_person": {
+        "Budget": 3500,
+        "Standard": 7000,
+        "Premium": 14000
+      },
+      "misc_per_trip": 5500,
+      "transport_types": [
+        "Bus",
+        "Car",
+        "Flight"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Naran",
+      "region": "Khyber Pakhtunkhwa",
+      "category": "Lakes & Nature",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 4500,
+        "Standard": 7500,
+        "Premium": 15000
+      },
+      "room_cost_per_night": {
+        "Budget": 6500,
+        "Standard": 16000,
+        "Premium": 36000
+      },
+      "food_per_person_day": {
+        "Budget": 2100,
+        "Standard": 3600,
+        "Premium": 6800
+      },
+      "activities_per_person": {
+        "Budget": 2500,
+        "Standard": 5000,
+        "Premium": 9000
+      },
+      "misc_per_trip": 3500,
+      "transport_types": [
+        "Bus",
+        "Car"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Lahore",
+      "region": "Punjab",
+      "category": "Historical Places",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 1500,
+        "Standard": 3000,
+        "Premium": 8000
+      },
+      "room_cost_per_night": {
+        "Budget": 4500,
+        "Standard": 11000,
+        "Premium": 30000
+      },
+      "food_per_person_day": {
+        "Budget": 1800,
+        "Standard": 3200,
+        "Premium": 6000
+      },
+      "activities_per_person": {
+        "Budget": 1000,
+        "Standard": 2500,
+        "Premium": 5000
+      },
+      "misc_per_trip": 1500,
+      "transport_types": [
+        "Bus",
+        "Car",
+        "Flight"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    },
+    {
+      "name": "Islamabad",
+      "region": "Islamabad Capital Territory",
+      "category": "Historical Places",
+      "room_capacity": 3,
+      "transport_per_person": {
+        "Budget": 1500,
+        "Standard": 3000,
+        "Premium": 8000
+      },
+      "room_cost_per_night": {
+        "Budget": 5000,
+        "Standard": 12000,
+        "Premium": 32000
+      },
+      "food_per_person_day": {
+        "Budget": 2000,
+        "Standard": 3400,
+        "Premium": 6500
+      },
+      "activities_per_person": {
+        "Budget": 1000,
+        "Standard": 2500,
+        "Premium": 5000
+      },
+      "misc_per_trip": 1500,
+      "transport_types": [
+        "Bus",
+        "Car",
+        "Flight"
+      ],
+      "accommodation_types": [
+        "Guest House",
+        "Hotel",
+        "Resort"
+      ]
+    }
+  ]
+}

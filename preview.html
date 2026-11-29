@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Smart Life Planner – Live Demo</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--mu:#475569;--bd:#e2e8f0;--p:#2563eb;--ok:#16a34a;--er:#dc2626;--wa:#d97706;--pu:#7c3aed;--in:#f1f5f9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#111a2e;--fg:#e5edf9;--mu:#94a3b8;--bd:#25324d;--in:#18233b;--p:#60a5fa;--ok:#4ade80;--er:#f87171;--wa:#fbbf24;--pu:#a78bfa}}
+:root[data-theme=dark]{--bg:#0b1220;--card:#111a2e;--fg:#e5edf9;--mu:#94a3b8;--bd:#25324d;--in:#18233b;--p:#60a5fa;--ok:#4ade80;--er:#f87171;--wa:#fbbf24;--pu:#a78bfa}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Segoe UI,Helvetica,Arial,sans-serif}
+:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+header{background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--bd);background:var(--in);color:var(--fg);padding:7px 14px;border-radius:20px;cursor:pointer;font:inherit}
+nav button.on{background:var(--p);color:#fff;border-color:var(--p)}nav .sp{flex:1}
+main{max-width:1040px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 2px}
+input,select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--fg);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;background:var(--p);color:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit;margin:10px 6px 0 0}
+.btn.g{background:var(--ok)}.btn.r{background:var(--er)}.btn.o{background:var(--in);color:var(--fg);border:1px solid var(--bd)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--er);font-size:13px;margin-top:8px;min-height:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;background:var(--in)}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-weight:700;font-size:13px}
+.within{background:var(--ok)}.exact{background:var(--pu)}.over{background:var(--er)}
+.bar{height:10px;background:var(--in);border-radius:6px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;width:0;transition:width .8s ease;background:var(--p)}
+.alt{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px;animation:in .4s ease}.alt b{color:var(--ok)}
+.mu{color:var(--mu);font-size:13px}.day{border-left:3px solid var(--p);padding:2px 0 2px 10px;margin:8px 0}.day li{margin:2px 0}
+.note{background:var(--in);border-left:3px solid var(--wa);padding:8px 10px;border-radius:6px;margin:6px 0;font-size:13px}
+.pdf{background:#fff;color:#111;border:1px solid #ccc;border-radius:6px;padding:18px;font-size:13px;margin-top:10px}.pdf h4{color:#065f46;margin:0 0 6px;font-size:20px}.pdf table td{border-color:#ddd;color:#111}.pdf .ft{border-top:1px solid #999;margin-top:14px;padding-top:6px;font-size:11px;color:#444;display:flex;justify-content:space-between}
+.dl{background:linear-gradient(135deg,#16a34a,#0d9488)!important;color:#fff!important;border-color:transparent!important;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;z-index:20;max-width:92vw;font-size:14px;box-shadow:0 6px 24px #0006;display:none}.toast a{color:#93c5fd}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.kpi{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px;animation:in .4s ease}.kpi span{display:block;font-size:12px;color:var(--mu)}.kpi b{font-size:16px}
+.hide{display:none}.tag{font-size:11px;background:var(--in);padding:2px 8px;border-radius:10px;margin-left:6px}
+</style></head><body>
+<header><h1>Smart Life Planner – Live Demo</h1><p>Pakistan Trip Planner + Monthly Budget Manager · same formulas, limits and optimizer rules as the Python project · by Madiha Shabbir</p></header>
+<nav><button id="t1" class="on" onclick="tab(1)">Pakistan Trip Planner</button><button id="t2" onclick="tab(2)">Monthly Budget Manager</button><button id="t3" onclick="tab(3)">How it works</button><span class="sp"></span><button class="dl" id="dlpdf" onclick="downloadPDF()" title="Generate and download the project report as PDF">⬇ Download PDF</button><button onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">Light/Dark</button></nav>
+<main>
+<section id="p1"><div class="grid">
+<div class="card"><h2>1. Trip inputs <span class="tag">edit anything, results update live</span></h2>
+<label>Available budget (PKR)</label><input id="budget" type="text" value="400000">
+<div class="row"><div><label>Travellers</label><input id="trav" type="text" value="4"></div><div><label>Departure city</label><input id="city" value="Lahore"></div></div>
+<div class="row"><div><label>Days</label><input id="days" type="text" value="5"></div><div><label>Nights (0 to days)</label><input id="nights" type="text" value="4"></div></div>
+<div class="row"><div><label>Travel category</label><select id="cat"><option>Budget</option><option selected>Standard</option><option>Premium</option></select></div><div><label>Destination</label><select id="dest"></select></div></div>
+<div class="row"><div><label>Transport</label><select id="tr"><option>Bus</option><option selected>Car</option><option>Flight</option></select></div><div><label>Accommodation</label><select id="ac"><option>Guest House</option><option selected>Hotel</option><option>Resort</option></select></div></div>
+<div class="err" id="err"></div>
+<button class="btn g" id="conf" onclick="confirmPlan()">Confirm plan</button><button class="btn o" onclick="cancelChanges()">Cancel changes</button><button class="btn" id="pdfb" onclick="showPdf()" disabled>Generate PDF report</button>
+<p class="mu" id="cstate">No confirmed plan yet. A PDF can only be created after you confirm.</p></div>
+<div class="card" id="res"></div></div>
+<div class="grid" style="margin-top:14px"><div class="card"><h2>3. Alternatives <span class="tag" id="altn"></span></h2><div id="alts"></div></div><div class="card"><h2>4. Day-wise itinerary</h2><div id="itin"></div></div></div>
+<div class="card hide" id="pdfbox" style="margin-top:14px"><h2>PDF report preview <span class="tag">created only after confirmation</span></h2><div id="pdftrip"></div></div></section>
+
+<section id="p2" class="hide"><div class="grid">
+<div class="card"><h2>1. Create monthly budget</h2><div class="row"><div><label>Month (YYYY-MM)</label><input id="bm" value="2026-11"></div><div><label>Budget type</label><select id="bt" onchange="setType()"><option>Home &amp; Kitchen</option><option>Personal Finance</option></select></div></div>
+<label>Total monthly amount (PKR)</label><input id="bamt" type="text" value="100000" oninput="bud()"><div class="err" id="berr"></div>
+<h3>2. Planned amount per category</h3><div id="cats"></div>
+<div class="row"><div><input id="ncat" placeholder="Custom category name"></div><div><button class="btn o" style="margin:0" onclick="addCat()">Add category</button></div></div></div>
+<div class="card"><h2>3. Record an expense</h2><div class="row"><div><label>Category</label><select id="ecat"></select></div><div><label>Amount (PKR)</label><input id="eamt" type="text"></div></div>
+<label>Description</label><input id="edesc" placeholder="e.g. Electricity bill"><div class="err" id="eerr"></div><button class="btn" onclick="addExp()">Add expense</button><div id="exps" style="margin-top:12px"></div></div></div>
+<div class="card" style="margin-top:14px" id="bsum"></div>
+<div class="card" style="margin-top:14px" id="brun"><h2>5. Run Budget <span class="tag">validates and calculates the budget above</span></h2><p class="mu">Enter the month, type, total amount, planned amounts and expenses above, then run the budget to see a full result with insights.</p><button class="btn" onclick="runBudget()">▶ Run Budget</button><button class="btn dl" onclick="downloadPDF()">⬇ Download PDF</button><div id="brres" style="margin-top:12px"></div></div>
+<div class="card hide" id="bpdf" style="margin-top:14px"></div></section>
+
+<section id="p3" class="hide"><div class="card"><h2>How the Smart Life Planner works</h2>
+<p><b>Trip calculation.</b> Transport = rate × travellers × mode factor (Bus 1.0, Car 1.3, Flight 2.0). Rooms = ceil(travellers ÷ room capacity). Accommodation = room rate × stay factor (Guest House 0.7, Hotel 1.0, Resort 1.8) × rooms × nights, so zero nights costs zero. Food = rate × travellers × days. Activities and miscellaneous come from the destination data. A 10% emergency allowance is added to the subtotal.</p>
+<p><b>Feasibility.</b> Total below budget: <span class="badge within">Within Budget</span> equal: <span class="badge exact">Exactly Within Budget</span> above: <span class="badge over">Over Budget</span>.</p>
+<p><b>Optimizer.</b> When over budget, every alternative (fewer travellers, shorter trip, other destination, other transport/stay, other category) is fully recalculated and kept only if it fits. Alternatives are ranked by 100 × (0.30 travellers kept + 0.25 days kept + 0.20 destination match + 0.15 cheaper + 0.10 remaining share).</p>
+<p><b>Safe changes.</b> Edits are pending until you press Confirm. Cancel restores the last confirmed plan. A PDF is only offered after confirmation.</p>
+<p><b>Budget Manager.</b> Savings = total − actual. Savings % = savings ÷ total × 100. Unallocated = total − planned. A category is overspent when actual exceeds planned.</p>
+<p class="mu">Limits: 1–50 travellers, 1–30 days, budget up to PKR 100,000,000. All costs are estimates in PKR, not guaranteed market prices. This page is a browser demo of the Python application’s logic; the real project lives in the GitHub repository.</p></div></section>
+</main>
+<script>
+const D=[{"n":"Murree","r":"Punjab","c":"Mountains","cap":3,"tp":{"Budget":2500,"Standard":4500,"Premium":9000},"rc":{"Budget":5000,"Standard":12000,"Premium":28000},"fd":{"Budget":1800,"Standard":3000,"Premium":5500},"ac":{"Budget":1500,"Standard":3000,"Premium":6000},"m":2000,"tt":["Bus","Car"],"at":["Guest House","Hotel","Resort"]},{"n":"Nathiagali","r":"Khyber Pakhtunkhwa","c":"Mountains","cap":3,"tp":{"Budget":3000,"Standard":5500,"Premium":11000},"rc":{"Budget":6000,"Standard":14000,"Premium":30000},"fd":{"Budget":2000,"Standard":3200,"Premium":6000},"ac":{"Budget":1500,"Standard":3000,"Premium":6000},"m":2500,"tt":["Bus","Car"],"at":["Guest House","Hotel","Resort"]},{"n":"Swat","r":"Khyber Pakhtunkhwa","c":"Lakes & Nature","cap":3,"tp":{"Budget":4000,"Standard":7000,"Premium":14000},"rc":{"Budget":6000,"Standard":15000,"Premium":35000},"fd":{"Budget":2000,"Standard":3500,"Premium":6500},"ac":{"Budget":2000,"Standard":4000,"Premium":8000},"m":3000,"tt":["Bus","Car"],"at":["Guest House","Hotel","Resort"]},{"n":"Kalam","r":"Khyber Pakhtunkhwa","c":"Lakes & Nature","cap":3,"tp":{"Budget":5000,"Standard":8500,"Premium":16000},"rc":{"Budget":6500,"Standard":16000,"Premium":38000},"fd":{"Budget":2200,"Standard":3800,"Premium":7000},"ac":{"Budget":2500,"Standard":5000,"Premium":9000},"m":3500,"tt":["Bus","Car"],"at":["Guest House","Hotel","Resort"]},{"n":"Hunza","r":"Gilgit-Baltistan","c":"Mountains","cap":3,"tp":{"Budget":9000,"Standard":15000,"Premium":30000},"rc":{"Budget":7000,"Standard":18000,"Premium":45000},"fd":{"Budget":2500,"Standard":4200,"Premium":8000},"ac":{"Budget":3000,"Standard":6000,"Premium":12000},"m":5000,"tt":["Bus","Car","Flight"],"at":["Guest House","Hotel","Resort"]},{"n":"Skardu","r":"Gilgit-Baltistan","c":"Mountains","cap":3,"tp":{"Budget":10000,"Standard":17000,"Premium":34000},"rc":{"Budget":7500,"Standard":19000,"Premium":48000},"fd":{"Budget":2600,"Standard":4400,"Premium":8500},"ac":{"Budget":3500,"Standard":7000,"Premium":14000},"m":5500,"tt":["Bus","Car","Flight"],"at":["Guest House","Hotel","Resort"]},{"n":"Naran","r":"Khyber Pakhtunkhwa","c":"Lakes & Nature","cap":3,"tp":{"Budget":4500,"Standard":7500,"Premium":15000},"rc":{"Budget":6500,"Standard":16000,"Premium":36000},"fd":{"Budget":2100,"Standard":3600,"Premium":6800},"ac":{"Budget":2500,"Standard":5000,"Premium":9000},"m":3500,"tt":["Bus","Car"],"at":["Guest House","Hotel","Resort"]},{"n":"Lahore","r":"Punjab","c":"Historical Places","cap":3,"tp":{"Budget":1500,"Standard":3000,"Premium":8000},"rc":{"Budget":4500,"Standard":11000,"Premium":30000},"fd":{"Budget":1800,"Standard":3200,"Premium":6000},"ac":{"Budget":1000,"Standard":2500,"Premium":5000},"m":1500,"tt":["Bus","Car","Flight"],"at":["Guest House","Hotel","Resort"]},{"n":"Islamabad","r":"Islamabad Capital Territory","c":"Historical Places","cap":3,"tp":{"Budget":1500,"Standard":3000,"Premium":8000},"rc":{"Budget":5000,"Standard":12000,"Premium":32000},"fd":{"Budget":2000,"Standard":3400,"Premium":6500},"ac":{"Budget":1000,"Standard":2500,"Premium":5000},"m":1500,"tt":["Bus","Car","Flight"],"at":["Guest House","Hotel","Resort"]}];
+const $=id=>document.getElementById(id),TF={Bus:1,Car:1.3,Flight:2},AF={'Guest House':.7,Hotel:1,Resort:1.8},r2=x=>Math.round(x*100)/100,pkr=x=>'PKR '+Number(r2(x)).toLocaleString('en-US',{maximumFractionDigits:2}),CATS=['Budget','Standard','Premium'];
+const dst=n=>D.find(d=>d.n===n);let conf=null,cur=null,lastEv=null;
+$('dest').innerHTML=D.map(d=>`<option ${d.n==='Hunza'?'selected':''}>${d.n}</option>`).join('');
+function tab(i){[1,2,3].forEach(k=>{$('p'+k).classList.toggle('hide',k!==i);$('t'+k).classList.toggle('on',k===i)})}
+function num(s){const t=String(s).trim().replace(/,/g,'');return t!==''&&!isNaN(t)?Number(t):NaN}
+function readTrip(){return{budget:num($('budget').value),trav:num($('trav').value),city:$('city').value.trim(),days:num($('days').value),nights:num($('nights').value),cat:$('cat').value,dest:$('dest').value,tr:$('tr').value,ac:$('ac').value}}
+function validate(t){const I=Number.isInteger;
+ if(isNaN(t.budget))return'Budget must be a number.';if(t.budget<=0)return'Budget must be greater than zero.';if(t.budget>1e8)return'Budget is above the maximum of PKR 100,000,000.';
+ if(isNaN(t.trav)||!I(t.trav))return'Travellers must be a whole number.';if(t.trav<1)return'Travellers must be at least 1.';if(t.trav>50)return'Maximum supported travellers is 50.';
+ if(!t.city)return'Departure city cannot be empty.';
+ if(isNaN(t.days)||!I(t.days))return'Days must be a whole number.';if(t.days<1)return'Days must be at least 1.';if(t.days>30)return'Maximum trip duration is 30 days.';
+ if(isNaN(t.nights)||!I(t.nights))return'Nights must be a whole number.';if(t.nights<0)return'Nights cannot be negative.';if(t.nights>t.days)return'Nights cannot be greater than days.';
+ const d=dst(t.dest);if(!d.tt.includes(t.tr))return`${t.dest} does not support ${t.tr} (choose ${d.tt.join(', ')}).`;if(!d.at.includes(t.ac))return'Unsupported accommodation.';return null}
+function calc(t){const d=dst(t.dest),rooms=Math.ceil(t.trav/d.cap),transport=r2(d.tp[t.cat]*TF[t.tr]*t.trav),accommodation=r2(d.rc[t.cat]*AF[t.ac]*rooms*t.nights),food=r2(d.fd[t.cat]*t.trav*t.days),activities=r2(d.ac[t.cat]*t.trav),misc=r2(d.m),sub=r2(transport+accommodation+food+activities+misc),em=r2(sub*.1),total=r2(sub+em);return{rooms,transport,accommodation,food,activities,misc,sub,em,total,pp:r2(total/t.trav)}}
+function ev(t){const c=calc(t),st=c.total<t.budget?'Within Budget':c.total===t.budget?'Exactly Within Budget':'Over Budget';return{t,c,st,ok:c.total<=t.budget,rem:r2(t.budget-c.total),short:r2(Math.max(0,c.total-t.budget))}}
+function tryT(t,ch){const n={...t,...ch};return validate(n)?null:ev(n)}
+const W={tv:.30,dy:.25,de:.20,af:.15,re:.10};
+function analyse(e){const t=e.t,o=[];const add=(k,desc,x)=>x&&x.ok&&o.push({k,desc,e:x});
+ for(let n=t.trav-1;n>=1;n--){const x=tryT(t,{trav:n});if(x&&x.ok){add('Travellers',`Reduce travellers from ${t.trav} to ${n}`,x);break}}
+ out:for(let d=t.days;d>=1;d--)for(let n=Math.min(t.nights,d);n>=0;n--){if(d===t.days&&n===t.nights)continue;const x=tryT(t,{days:d,nights:n});if(x&&x.ok){add('Duration',`Shorten the trip from ${t.days} day(s)/${t.nights} night(s) to ${d} day(s)/${n} night(s)`,x);break out}}
+ D.forEach(d=>{if(d.n!==t.dest)add('Destination',`Go to ${d.n} instead of ${t.dest}`,tryT(t,{dest:d.n}))});
+ const trs=['Bus','Car','Flight'].filter(x=>x!==t.tr),acs=['Guest House','Hotel','Resort'].filter(x=>x!==t.ac);
+ trs.forEach(x=>add('Transport',`Travel by ${x} instead of ${t.tr}`,tryT(t,{tr:x})));acs.forEach(x=>add('Stay',`Stay in a ${x} instead of a ${t.ac}`,tryT(t,{ac:x})));
+ trs.forEach(a=>acs.forEach(b=>add('Both',`Travel by ${a} and stay in a ${b}`,tryT(t,{tr:a,ac:b}))));
+ CATS.filter(x=>x!==t.cat).forEach(x=>add('Category',`Switch from ${t.cat} to ${x} category`,tryT(t,{cat:x})));
+ const ot=e.c.total;o.forEach(a=>{const x=a.e,dm=x.t.dest===t.dest?1:dst(x.t.dest).c===dst(t.dest).c?.6:.2;a.score=r2(100*(W.tv*x.t.trav/t.trav+W.dy*x.t.days/t.days+W.de*dm+W.af*Math.min(1,Math.max(0,(ot-x.c.total)/ot))+W.re*Math.min(1,Math.max(0,x.rem/t.budget))))});
+ o.sort((a,b)=>b.score-a.score||a.e.c.total-b.e.c.total||a.desc.localeCompare(b.desc));
+ const notes=[],kinds=new Set(o.map(a=>a.k)),one=tryT(t,{trav:1}),sh=tryT(t,{days:1,nights:0});
+ if(!kinds.has('Travellers')&&one)notes.push(`Reducing travellers does not help: even 1 traveller costs ${pkr(one.c.total)}, more than your budget of ${pkr(t.budget)}.`);
+ if(!kinds.has('Duration')&&sh)notes.push(`Even the shortest trip (1 day, 0 nights) costs ${pkr(sh.c.total)}, which is still unaffordable.`);
+ if(!kinds.has('Destination'))notes.push('No other destination fits your budget with the same travellers, duration and preferences.');
+ return{o,notes,need:e.c.total,add:e.short}}
+function itinerary(t){const d=dst(t.dest),rooms=Math.ceil(t.trav/d.cap),stay=`${t.ac} (${rooms} room${rooms!==1?'s':''} for ${t.trav} traveller${t.trav!==1?'s':''})`,out=[];
+ for(let k=1;k<=t.days;k++){const f=k===1,l=k===t.days,s=f&&l,it=[];
+  if(f){it.push(`Depart from ${t.city} by ${t.tr} towards ${t.dest} (${d.r}).`,`Travel to ${t.dest} and arrive.`);if(t.nights>0)it.push(`Check in: ${stay}.`)}else if(l&&t.nights>0&&t.nights<t.days)it.push(`Breakfast and check-out from the ${t.ac}.`);else it.push('Breakfast, then start the day’s plan.');
+  it.push(`Sightseeing: the main attractions of ${t.dest}.`);if(s||!(f||l))it.push('Local activities and free time (activities are part of the plan’s cost).');
+  if(k<=t.nights)it.push(`Overnight stay at your ${stay}.`);else if(!l)it.push('No overnight stay is included in this plan for tonight.');
+  if(l)it.push(t.nights>=t.days?`Next morning: return journey to ${t.city} by ${t.tr}.`:`Return journey: depart for ${t.city} by ${t.tr} and arrive back home.`);
+  out.push([k,s?'Trip day':f?'Departure and arrival':l?'Final day and return journey':'Sightseeing and activities',it])}return out}
+function render(){const t=readTrip(),m=validate(t);$('err').textContent=m||'';if(m){return}
+ const dd=dst(t.dest);[...$('tr').options].forEach(o=>o.disabled=!dd.tt.includes(o.value));
+ const e=ev(t);lastEv=e;cur=t;const c=e.c,cls=e.st==='Within Budget'?'within':e.st==='Over Budget'?'over':'exact';
+ const rows=[['Transportation',c.transport],['Accommodation'+(t.nights===0?' (zero nights)':` (${c.rooms} room${c.rooms>1?'s':''})`),c.accommodation],['Food',c.food],['Activities',c.activities],['Miscellaneous',c.misc],['Emergency allowance (10%)',c.em]];
+ const pct=Math.min(100,c.total/t.budget*100);
+ $('res').innerHTML=`<h2>2. Cost breakdown <span class="badge ${cls}" style="float:right">${e.st}</span></h2><p class="mu">${t.dest} (${dd.r}, ${dd.c}) · ${t.trav} traveller(s) · ${t.days} day(s), ${t.nights} night(s)</p><table>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${pkr(r[1])}</td></tr>`).join('')}<tr class="tot"><td>Total estimated cost</td><td class="n">${pkr(c.total)}</td></tr><tr><td>Cost per person</td><td class="n">${pkr(c.pp)}</td></tr><tr><td>Available budget</td><td class="n">${pkr(t.budget)}</td></tr><tr><td>${e.short>0?'Shortage':'Remaining budget'}</td><td class="n" style="color:var(--${e.short>0?'er':'ok'})">${pkr(e.short>0?e.short:e.rem)}</td></tr></table><div class="mu" style="margin-top:8px">Total vs budget</div><div class="bar"><i style="background:var(--${e.ok?'ok':'er'})" id="pb"></i></div>${c.sub<=t.budget&&t.budget<c.total?'<div class="note">Your budget covers the base costs but not the emergency allowance.</div>':''}<p class="mu">All costs are estimates in PKR and are not guaranteed market prices.</p>`;
+ requestAnimationFrame(()=>{$('pb').style.width=pct+'%'});
+ if(e.ok){$('alts').innerHTML='<p class="mu">The plan already fits the budget; no alternatives are needed.</p>';$('altn').textContent=''}
+ else{const a=analyse(e);$('altn').textContent=a.o.length+' verified';$('alts').innerHTML=`<div class="note">To keep this exact plan you need at least <b>${pkr(a.need)}</b> (additional ${pkr(a.add)}).</div>`+a.notes.map(n=>`<div class="note">${n}</div>`).join('')+a.o.slice(0,6).map((x,i)=>`<div class="alt"><b>#${i+1} · ${x.k}</b> · score ${x.score}<br>${x.desc}<br><span class="mu">Total ${pkr(x.e.c.total)} · remaining ${pkr(x.e.rem)} · every alternative is fully recalculated</span></div>`).join('')+(a.o.length>6?`<p class="mu">+ ${a.o.length-6} more feasible alternatives</p>`:'')+(a.o.length?'':'<p class="mu">No single change fits the budget.</p>')}
+ $('itin').innerHTML=itinerary(t).map(d=>`<div class="day"><b>Day ${d[0]}: ${d[1]}</b><ul style="margin:4px 0;padding-left:18px">${d[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ const same=conf&&JSON.stringify(conf)===JSON.stringify(t);$('conf').disabled=!!same;$('pdfb').disabled=!conf;$('cstate').textContent=conf?(same?'This plan is confirmed and saved. You can generate the PDF.':'You have unconfirmed changes. The last confirmed plan is kept until you press Confirm.'):'No confirmed plan yet. A PDF can only be created after you confirm.';$('pdfbox').classList.add('hide')}
+function confirmPlan(){if(validate(readTrip()))return;conf={...readTrip()};render()}
+function cancelChanges(){if(!conf){$('cstate').textContent='Nothing to restore yet: no plan has been confirmed.';return}
+ const t=conf;$('budget').value=t.budget;$('trav').value=t.trav;$('city').value=t.city;$('days').value=t.days;$('nights').value=t.nights;$('cat').value=t.cat;$('dest').value=t.dest;$('tr').value=t.tr;$('ac').value=t.ac;render();$('cstate').textContent='Changes cancelled. The previous confirmed plan is restored.'}
+const DEV='Developer: Madiha Shabbir',DEV2='GitHub: your-github-username | Email: your-email@example.com';
+function showPdf(){if(!conf)return;const e=ev(conf),c=e.c,t=conf,id='TRIP-'+new Date().toISOString().slice(0,19).replace(/[-:T]/g,'').replace(/(\d{8})(\d{6})/,'$1-$2')+'-DEMO';
+ $('pdftrip').innerHTML=`<div class="pdf"><h4>Smart Life Planner</h4><b style="font-size:16px">Pakistan Trip Plan</b><p>Report ID: ${id}<br>Generated on: ${new Date().toISOString().slice(0,16).replace('T',' ')}</p><b>Trip Details</b><table><tr><td>Destination</td><td>${t.dest} (${dst(t.dest).r}, ${dst(t.dest).c})</td></tr><tr><td>Departure city</td><td>${t.city}</td></tr><tr><td>Travellers / Days / Nights</td><td>${t.trav} / ${t.days} / ${t.nights}</td></tr><tr><td>Category · Transport · Stay</td><td>${t.cat} · ${t.tr} · ${t.ac}</td></tr></table><b>Cost Breakdown</b><table><tr><td>Transportation</td><td class="n">${pkr(c.transport)}</td></tr><tr><td>Accommodation</td><td class="n">${pkr(c.accommodation)}</td></tr><tr><td>Food</td><td class="n">${pkr(c.food)}</td></tr><tr><td>Activities</td><td class="n">${pkr(c.activities)}</td></tr><tr><td>Miscellaneous</td><td class="n">${pkr(c.misc)}</td></tr><tr><td>Emergency allowance (10%)</td><td class="n">${pkr(c.em)}</td></tr><tr><td><b>Total estimated cost</b></td><td class="n"><b>${pkr(c.total)}</b></td></tr><tr><td>Cost per person</td><td class="n">${pkr(c.pp)}</td></tr><tr><td>Available budget</td><td class="n">${pkr(t.budget)}</td></tr><tr><td>${e.short>0?'Shortage':'Remaining balance'}</td><td class="n">${pkr(e.short>0?e.short:e.rem)}</td></tr><tr><td>Feasibility status</td><td class="n"><b>${e.st}</b></td></tr></table><b>Day-wise Itinerary</b>${itinerary(t).map(d=>`<p style="margin:6px 0"><b>Day ${d[0]}: ${d[1]}</b><br>${d[2].join(' ')}</p>`).join('')}<div class="ft"><span>${DEV}<br>${DEV2}</span><span>Page 1 of 1<br>Smart Life Planner</span></div></div>`;$('pdfbox').classList.remove('hide');$('pdfbox').scrollIntoView({behavior:'smooth'})}
+['budget','trav','city','days','nights','cat','dest','tr','ac'].forEach(i=>$(i).addEventListener('input',render));
+// ---------- budget manager
+const TYPES={'Home & Kitchen':['Grocery','Electricity','Gas','Water','Internet','Rent','Kitchen supplies','Medical expenses','Transportation','Emergency savings','Other'],'Personal Finance':['Cosmetics and personal care','Fitness and gym','Health and medical','Shopping','Clothing','Food and restaurants','Transportation','Education','Entertainment','Investments and savings','Other']};
+let planned={},exps=[],cats=[];
+function setType(){cats=[...TYPES[$('bt').value]];planned={};cats.forEach(c=>planned[c]=0);exps=[];if($('bt').value==='Home & Kitchen'){planned.Grocery=30000;planned.Electricity=15000;planned.Rent=40000;exps=[{id:1,c:'Grocery',d:'Monthly groceries',a:32000},{id:2,c:'Electricity',d:'Electricity bill',a:12000},{id:3,c:'Rent',d:'House rent',a:40000}]}drawCats();bud()}
+function drawCats(){$('cats').innerHTML=cats.map((c,i)=>`<div class="row" style="margin-bottom:4px"><span style="padding-top:8px">${c}</span><input value="${planned[c]}" oninput="setPl(${i},this.value)"></div>`).join('');$('ecat').innerHTML=cats.map(c=>`<option>${c}</option>`).join('')}
+function setPl(i,v){const n=num(v);$('berr').textContent=(isNaN(n)||n<0)?'Planned amount must be a number that is not negative.':'';if(!isNaN(n)&&n>=0){planned[cats[i]]=n;bud()}}
+function addCat(){const n=$('ncat').value.trim().replace(/\s+/g,' ');if(!n||n.length>40||!/^[A-Za-z0-9 &\-]+$/.test(n)){$('berr').textContent='Invalid category name (letters, numbers, spaces, & and - only).';return}if(cats.some(c=>c.toLowerCase()===n.toLowerCase())){$('berr').textContent=`Category '${n}' already exists.`;return}cats.push(n);planned[n]=0;$('ncat').value='';$('berr').textContent='';drawCats();bud()}
+function addExp(){const a=num($('eamt').value),d=$('edesc').value.trim();if(isNaN(a)){$('eerr').textContent='Expense amount must be a number.';return}if(a<=0){$('eerr').textContent='Expense amount must be greater than zero.';return}if(!d){$('eerr').textContent='Description cannot be empty.';return}
+ $('eerr').textContent='';exps.push({id:Math.max(0,...exps.map(x=>x.id))+1,c:$('ecat').value,d,a});$('eamt').value='';$('edesc').value='';bud()}
+function delExp(id){exps=exps.filter(x=>x.id!==id);bud()}
+function bud(){const tot=num($('bamt').value);if(isNaN(tot)||tot<=0){$('bsum').innerHTML='<p class="err">Monthly budget must be greater than zero.</p>';return}
+ const pl=cats.reduce((s,c)=>s+planned[c],0),ac=exps.reduce((s,x)=>s+x.a,0),act={};exps.forEach(x=>act[x.c]=(act[x.c]||0)+x.a);
+ const rem=tot-ac,sv=rem,svp=r2(sv/tot*100),un=tot-pl,over=cats.filter(c=>(act[c]||0)>planned[c]);
+ $('exps').innerHTML=exps.length?`<table>${exps.map(x=>`<tr><td>#${x.id}</td><td>${x.c}<br><span class="mu">${x.d}</span></td><td class="n">${pkr(x.a)}</td><td><button class="btn r" style="margin:0;padding:3px 8px" onclick="delExp(${x.id})">×</button></td></tr>`).join('')}</table>`:'<p class="mu">No expense records yet.</p>';
+ const rows=cats.filter(c=>planned[c]||act[c]).map(c=>{const a=act[c]||0,d=planned[c]-a;return`<tr><td>${c}</td><td class="n">${pkr(planned[c])}</td><td class="n">${pkr(a)}</td><td class="n" style="color:var(--${d<0?'er':'ok'})">${pkr(d)}</td><td>${d<0?'<span class="badge over">Overspent</span>':''}</td></tr>`}).join('');
+ $('bsum').innerHTML=`<h2>4. Monthly summary <span class="tag">${$('bt').value} · ${$('bm').value}</span></h2><div style="overflow-x:auto"><table><tr><th>Category</th><th class="n">Planned</th><th class="n">Actual</th><th class="n">Difference</th><th></th></tr>${rows}<tr class="tot"><td>Total</td><td class="n">${pkr(pl)}</td><td class="n">${pkr(ac)}</td><td class="n">${pkr(pl-ac)}</td><td></td></tr></table></div>
+ <div class="grid" style="margin-top:12px"><div><div class="mu">Spent of total</div><div class="bar"><i style="width:${Math.min(100,ac/tot*100)}%;background:var(--${ac>tot?'er':'p'})"></i></div></div><div><b>Remaining ${pkr(rem)}</b> · Savings ${pkr(sv)} (${svp}%)<br><span class="mu">Unallocated ${pkr(un)}</span></div></div>
+ ${pl>tot?`<div class="note">Planned amounts exceed the available budget by ${pkr(pl-tot)}.</div>`:''}${ac>tot?'<div class="note">Overall overspending: actual expenses exceed the total budget.</div>':''}${over.length?`<div class="note">Overspent categories: ${over.join(', ')}.</div>`:'<div class="note" style="border-color:var(--ok)">No category is overspent.</div>'}
+ <button class="btn g" onclick="bPdf()">Confirm and generate PDF report</button>`;$('bpdf').classList.add('hide');window._b={tot,pl,ac,act,rem,sv,svp,un,over}}
+function bPdf(){const b=window._b,id='BUDGET-DEMO';$('bpdf').classList.remove('hide');$('bpdf').innerHTML=`<h2>PDF report preview <span class="tag">created after confirmation</span></h2><div class="pdf"><h4>Smart Life Planner</h4><b style="font-size:16px">Monthly Financial Report</b><p>Budget month: ${$('bm').value} · Report ID: ${id}<br>Budget type: ${$('bt').value} · Total available: ${pkr(b.tot)}</p><table>${cats.filter(c=>planned[c]||b.act[c]).map(c=>`<tr><td>${c}</td><td class="n">${pkr(planned[c])}</td><td class="n">${pkr(b.act[c]||0)}</td><td class="n">${pkr(planned[c]-(b.act[c]||0))}</td></tr>`).join('')}<tr><td><b>Totals</b></td><td class="n"><b>${pkr(b.pl)}</b></td><td class="n"><b>${pkr(b.ac)}</b></td><td class="n"><b>${pkr(b.pl-b.ac)}</b></td></tr></table><p>Remaining balance: ${pkr(b.rem)} · Savings: ${pkr(b.sv)} (${b.svp}%)<br>Overspent: ${b.over.join(', ')||'none'} · Unallocated: ${pkr(b.un)}</p><div class="ft"><span>${DEV}<br>${DEV2}</span><span>Page 1 of 1<br>Smart Life Planner</span></div></div>`;$('bpdf').scrollIntoView({behavior:'smooth'})}
+$('bm').addEventListener('input',bud);$('bamt').addEventListener('input',bud);setType();render();
+/* ===== ADDED: Run Budget + Download PDF (pure browser, no libraries) ===== */
+function budCalc(){const tot=num($('bamt').value);if(isNaN(tot)||tot<=0)return null;
+ const pl=cats.reduce((s,c)=>s+planned[c],0),ac=exps.reduce((s,x)=>s+x.a,0),act={};exps.forEach(x=>act[x.c]=(act[x.c]||0)+x.a);
+ const rem=tot-ac,svp=r2(rem/tot*100),un=tot-pl,over=cats.filter(c=>(act[c]||0)>planned[c]);return{tot,pl,ac,act,rem,sv:rem,svp,un,over}}
+function runBudget(){const box=$('brres'),m=$('bm').value.trim();
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)){box.innerHTML='<p class="err">Budget month must use YYYY-MM format (for example 2026-11).</p>';return}
+ const b=budCalc();if(!b){box.innerHTML='<p class="err">Monthly budget must be greater than zero.</p>';return}
+ bud();const v=b.ac>b.tot?['over','Over budget','Actual expenses are higher than the total amount.']:b.over.length?['exact','Within total, but '+b.over.length+' categor'+(b.over.length>1?'ies are':'y is')+' overspent','Total spending is fine, but some categories passed their plan.']:['within','On track','Every category is inside its planned amount.'];
+ const k=(l,x,c)=>`<div class="kpi"><span>${l}</span><b ${c?`style="color:var(--${c})"`:''}>${x}</b></div>`;
+ const rows=cats.filter(c=>planned[c]||b.act[c]).map(c=>{const a=b.act[c]||0,p=planned[c],u=p>0?Math.round(a/p*100):(a>0?999:0),d=p-a;return`<tr><td>${c}</td><td class="n">${pkr(p)}</td><td class="n">${pkr(a)}</td><td class="n" style="color:var(--${d<0?'er':'ok'})">${pkr(d)}</td><td style="min-width:110px"><div class="bar"><i class="ub" data-w="${Math.min(100,u)}" style="background:var(--${u>100?'er':u>85?'wa':'ok'})"></i></div><span class="mu">${u>=999?'unplanned':u+'% used'}</span></td></tr>`}).join('');
+ const tips=[];tips.push(b.svp>=20?`Savings rate is ${b.svp}%, which is a healthy level (20% or more).`:`Savings rate is ${b.svp}%. A common target is 20% or more.`);
+ if(b.un>0)tips.push(`${pkr(b.un)} of the total is not allocated to any category yet.`);if(b.pl>b.tot)tips.push(`Planned amounts exceed the total by ${pkr(b.pl-b.tot)}; reduce some plans.`);
+ b.over.forEach(c=>tips.push(`${c}: spent ${pkr(b.act[c])} against a plan of ${pkr(planned[c])} (${pkr(b.act[c]-planned[c])} over).`));if(!exps.length)tips.push('No expense records yet, so savings equals the full amount.');
+ box.innerHTML=`<div class="alt" style="border-color:var(--${v[0]==='within'?'ok':v[0]==='over'?'er':'wa'})"><span class="badge ${v[0]}">${v[1]}</span> <span class="mu">${v[2]}</span></div>
+ <div class="kgrid">${k('Total amount',pkr(b.tot))}${k('Planned',pkr(b.pl))}${k('Actual spent',pkr(b.ac))}${k('Remaining',pkr(b.rem),b.rem<0?'er':'ok')}${k('Savings',pkr(b.sv)+' ('+b.svp+'%)',b.sv<0?'er':'ok')}${k('Unallocated',pkr(b.un))}</div>
+ <div class="mu" style="margin-top:10px">Spent vs total (${Math.round(b.ac/b.tot*100)}%)</div><div class="bar" style="height:14px"><i id="rb" style="background:var(--${b.ac>b.tot?'er':'p'})"></i></div>
+ <div style="overflow-x:auto;margin-top:10px"><table><tr><th>Category</th><th class="n">Planned</th><th class="n">Actual</th><th class="n">Difference</th><th>Usage</th></tr>${rows}</table></div>
+ <h3>Insights</h3><ul style="margin:4px 0;padding-left:18px">${tips.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn dl" onclick="downloadPDF()">⬇ Download PDF report</button>`;
+ requestAnimationFrame(()=>{$('rb').style.width=Math.min(100,b.ac/b.tot*100)+'%';document.querySelectorAll('.ub').forEach(e=>e.style.width=e.dataset.w+'%')});box.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// ---- minimal PDF writer (A4, Helvetica) ----
+function pSan(s){return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u00D7/g,'x').replace(/\u2264/g,'<=').replace(/\u00F7/g,'/').replace(/\u00B7/g,'|').replace(/[^\x20-\x7E]/g,'?')}
+function pEsc(s){return pSan(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function tw(s,z,b){let w=0;for(const ch of pSan(s))w+=/[0-9]/.test(ch)?.556:ch===' '?.278:/[,.:;'|!]/.test(ch)?.278:/[ilI()\[\]\/-]/.test(ch)?.3:/[mwMW]/.test(ch)?.82:/[A-Z]/.test(ch)?.68:.53;return w*z*(b?1.05:1)}
+function hx(h){return [1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ')}
+function Pdf(){this.pages=[];this.np();}
+Pdf.prototype={W:595,H:842,M:46,
+ np(){this.c=[];this.pages.push(this.c);this.y=50},
+ need(h){if(this.y+h>this.H-70)this.np()},
+ T(x,y,s,z,b,col){this.c.push(`BT /F${b?2:1} ${z} Tf ${hx(col||'#111111')} rg ${x.toFixed(1)} ${(this.H-y).toFixed(1)} Td (${pEsc(s)}) Tj ET`)},
+ R(x,y,w,h,f){this.c.push(`${hx(f)} rg ${x.toFixed(1)} ${(this.H-y-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`)},
+ L(x1,y1,x2,y2,col){this.c.push(`${hx(col||'#999999')} RG 0.6 w ${x1} ${this.H-y1} m ${x2} ${this.H-y2} l S`)},
+ wrap(s,w,z,b){const out=[];let line='';String(s).split(' ').forEach(wd=>{const t=line?line+' '+wd:wd;if(tw(t,z,b)>w&&line){out.push(line);line=wd}else line=t});if(line)out.push(line);return out},
+ h(s){this.need(40);this.y+=10;this.T(this.M,this.y+14,s,14,1,'#065f46');this.L(this.M,this.y+20,this.W-this.M,this.y+20,'#065f46');this.y+=30},
+ sub(s){this.need(24);this.T(this.M,this.y+11,s,11,1,'#111111');this.y+=18},
+ p(s,z,col,ind){z=z||10;const w=this.W-2*this.M-(ind||0);this.wrap(s,w,z).forEach(l=>{this.need(z+5);this.T(this.M+(ind||0),this.y+z,l,z,0,col);this.y+=z+4})},
+ tbl(cw,head,rows,opt){opt=opt||{};const rh=18,x0=this.M;const row=(cells,hd,i,last)=>{this.need(rh);if(hd)this.R(x0,this.y,cw.reduce((a,b)=>a+b),rh,'#065f46');else if(last)this.R(x0,this.y,cw.reduce((a,b)=>a+b),rh,'#d1fae5');else if(i%2===0)this.R(x0,this.y,cw.reduce((a,b)=>a+b),rh,'#f1f5f9');let x=x0;cells.forEach((c,j)=>{const s=String(c),right=opt.right&&opt.right.includes(j),b=hd||last||(opt.bold&&opt.bold.includes(j));const mx=cw[j]-10;let t=s;while(tw(t,9.5,b)>mx&&t.length>3)t=t.slice(0,-2);if(t!==s)t=t.slice(0,-1)+'...';this.T(right?x+cw[j]-5-tw(t,9.5,b):x+5,this.y+12.5,t,9.5,b,hd?'#ffffff':'#111111');x+=cw[j]});this.y+=rh};if(head)row(head,1,0);rows.forEach((r,i)=>row(r,0,i,opt.lastBold&&i===rows.length-1));this.y+=6},
+ build(){const n=this.pages.length,dev=['Developer: Madiha Shabbir','GitHub: your-github-username   |   Email: your-email@example.com'];
+  this.pages.forEach((c,i)=>{this.c=c;this.L(this.M,this.H-58,this.W-this.M,this.H-58,'#9ca3af');this.T(this.M,this.H-45,dev[0],8.5,1,'#374151');this.T(this.M,this.H-34,dev[1],8.5,0,'#374151');const pg='Page '+(i+1)+' of '+n,sl='Smart Life Planner';this.T(this.W-this.M-tw(pg,8.5),this.H-45,pg,8.5,0,'#374151');this.T(this.W-this.M-tw(sl,8.5),this.H-34,sl,8.5,0,'#374151')});
+  const o=[];o[1]='<< /Type /Catalog /Pages 2 0 R >>';const kids=[];o[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';o[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  this.pages.forEach((c,i)=>{const pi=5+i*2,ci=pi+1,s=c.join('\n');kids.push(pi+' 0 R');o[pi]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${ci} 0 R >>`;o[ci]=`<< /Length ${s.length} >>\nstream\n${s}\nendstream`});
+  o[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`;let out='%PDF-1.4\n',off=[];for(let i=1;i<o.length;i++){off[i]=out.length;out+=i+' 0 obj\n'+o[i]+'\nendobj\n'}const xr=out.length;out+=`xref\n0 ${o.length}\n0000000000 65535 f \n`+off.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${o.length} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}};
+function buildReportPDF(){const d=new Pdf(),dt=new Date(),stamp=dt.toISOString().slice(0,19).replace(/[-:T]/g,''),id='PLAN-'+stamp.slice(0,8)+'-'+stamp.slice(8);
+ d.R(0,0,595,96,'#065f46');d.T(46,46,'Smart Life Planner',26,1,'#ffffff');d.T(46,70,'Project Report: Pakistan Trip Plan and Monthly Budget',12,0,'#d1fae5');d.y=112;
+ d.p('Report ID: '+id+'     Generated: '+dt.toISOString().slice(0,16).replace('T',' ')+' UTC     Author: Madiha Shabbir',9,'#374151');
+ d.h('1. Project overview');d.p('Smart Life Planner is a Python application with two modules. The Pakistan Trip Planner calculates transport, rooms, accommodation, food, activities and a 10% emergency allowance, checks the total against the budget and calculates verified alternatives when the plan is over budget. The Monthly Budget Manager tracks planned versus actual spending, savings and overspending. Confirmed plans are saved as JSON and exported as PDF reports.',10);
+ d.p('Limits: 1 to 50 travellers, 1 to 30 days, budget up to PKR 100,000,000. All trip costs are estimates in PKR and are not guaranteed market prices.',9,'#374151');
+ const tp=(conf&&!validate(conf))?{t:conf,s:'Confirmed plan'}:(!validate(readTrip())?{t:readTrip(),s:'Live inputs (not yet confirmed)'}:null);
+ d.h('2. Pakistan trip plan');
+ if(!tp)d.p('No valid trip is entered. Fix the trip inputs and download again.',10,'#b91c1c');else{const t=tp.t,e=ev(t),c=e.c,dd=dst(t.dest);
+  d.tbl([160,337],null,[['Plan status',tp.s],['Destination',`${t.dest} (${dd.r}, ${dd.c})`],['Departure city',t.city],['Travellers',t.trav],['Days / Nights',`${t.days} / ${t.nights}`],['Category | Transport | Stay',`${t.cat} | ${t.tr} | ${t.ac}`],['Rooms required',c.rooms]],{bold:[0]});
+  d.sub('Cost breakdown');d.tbl([337,160],['Cost item','Amount'],[['Transportation',pkr(c.transport)],['Accommodation'+(t.nights===0?' (zero nights)':''),pkr(c.accommodation)],['Food',pkr(c.food)],['Activities',pkr(c.activities)],['Miscellaneous',pkr(c.misc)],['Emergency allowance (10%)',pkr(c.em)],['Total estimated cost',pkr(c.total)],['Cost per person',pkr(c.pp)],['Available budget',pkr(t.budget)],[e.short>0?'Shortage':'Remaining balance',pkr(e.short>0?e.short:e.rem)],['Feasibility status',e.st]],{right:[1],bold:[0]});
+  if(!e.ok){const a=analyse(e);d.sub('Verified alternatives (fully recalculated, top 5)');d.p(`To keep this exact plan you need at least ${pkr(a.need)} (additional ${pkr(a.add)}).`,9.5);a.notes.forEach(n=>d.p(n,9.5,'#92400e'));if(a.o.length)d.tbl([310,100,87],['Alternative','Total','Score'],a.o.slice(0,5).map(x=>[x.desc,pkr(x.e.c.total),x.score]),{right:[1,2]})}
+  d.sub('Day-wise itinerary');itinerary(t).forEach(x=>{d.need(30);d.p('Day '+x[0]+': '+x[1],10,'#065f46');x[2].forEach(l=>d.p('- '+l,9.5,'#111111',10));d.y+=3})}
+ d.h('3. Monthly budget report');const b=budCalc(),mo=$('bm').value.trim();
+ if(!b)d.p('Monthly budget must be greater than zero. Fix the budget inputs and download again.',10,'#b91c1c');else{
+  d.tbl([160,337],null,[['Budget month',mo],['Budget type',$('bt').value],['Total available amount',pkr(b.tot)]],{bold:[0]});
+  const rows=cats.filter(c=>planned[c]||b.act[c]).map(c=>{const a=b.act[c]||0;return[c,pkr(planned[c]),pkr(a),pkr(planned[c]-a),a>planned[c]?'Overspent':'OK']});rows.push(['Totals',pkr(b.pl),pkr(b.ac),pkr(b.pl-b.ac),'']);
+  d.tbl([150,95,95,95,62],['Category','Planned','Actual','Difference','Status'],rows,{right:[1,2,3],lastBold:1});
+  d.tbl([200,297],null,[['Remaining balance',pkr(b.rem)],['Savings',pkr(b.sv)],['Savings percentage',b.svp+'%'],['Unallocated amount',pkr(b.un)],['Overspent categories',b.over.join(', ')||'None']],{bold:[0]})}
+ d.h('4. How the calculations work');['Transport = rate x travellers x mode factor (Bus 1.0, Car 1.3, Flight 2.0).','Rooms = ceiling(travellers / room capacity). Accommodation = room rate x stay factor x rooms x nights (0 for zero nights).','Food = rate x travellers x days. Emergency allowance = 10% of the subtotal.','Status: below budget = Within Budget; equal = Exactly Within Budget; above = Over Budget.','Savings = total - actual spending. Savings % = savings / total x 100. Unallocated = total - planned.'].forEach(l=>d.p('- '+l,9.5,'#111111',6));
+ return{bytes:d.build(),name:'Smart-Life-Planner-Report-'+stamp+'.pdf',pages:d.pages.length}}
+let _pdfUrl=null;
+function toast(h,ms){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.innerHTML=h;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none'},ms||9000)}
+function downloadPDF(){try{const r=buildReportPDF(),blob=new Blob([r.bytes],{type:'application/pdf'});if(_pdfUrl)URL.revokeObjectURL(_pdfUrl);_pdfUrl=URL.createObjectURL(blob);
+ if(navigator.msSaveOrOpenBlob){navigator.msSaveOrOpenBlob(blob,r.name)}else{const a=document.createElement('a');a.href=_pdfUrl;a.download=r.name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1500)}
+ toast(`PDF created (${r.pages} pages, ${Math.round(r.bytes.length/1024)} KB). If the download did not start, <a href="${_pdfUrl}" download="${r.name}" target="_blank" rel="noopener">tap here to open or save it</a>.`,12000)}catch(e){toast('Could not create the PDF: '+e.message,8000)}}
+
+</script></body></html>
