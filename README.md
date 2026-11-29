@@ -1,6 +1,10 @@
 <p align="center"><img src="assets/banner.svg" alt="Smart Life Planner banner" width="100%"></p>
 
 <p align="center">
+  <a href="https://madiha-shabbir.github.io/python-smart-life-planner/preview.html"><img src="https://img.shields.io/badge/Live%20Demo-Open%20Preview-16a34a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo"></a>
+</p>
+
+<p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=2563EB&center=true&vCenter=true&width=720&lines=Plan+smarter.+Spend+better.;Pakistan+Trip+Planner;Monthly+Budget+Manager;Verified+alternatives+%7C+PDF+reports" alt="typing animation">
 </p>
 
@@ -406,8 +410,8 @@ Edit `config/developer.json` before generating PDFs:
 ```json
 {
   "developer_name": "Madiha Shabbir",
-  "github_username": "your-github-username",
-  "email": "your-email@example.com"
+  "github_username": "https://github.com/madiha-shabbir",
+  "email": "abrishzaisha@gmail.com"
 }
 ```
 
@@ -416,4 +420,4 @@ Use your real GitHub username and an email you are comfortable publishing. Never
 ## 16. Author
 
 **Madiha Shabbir**
-GitHub: [`[YOUR-GITHUB-USERNAME]`](https://github.com/[YOUR-GITHUB-USERNAME])
+https://github.com/madiha-shabbir
